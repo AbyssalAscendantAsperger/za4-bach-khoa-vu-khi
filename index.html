@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zombie Army 4: Dead War — Bách Khoa Vũ Khí Việt Hóa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0e0a; --bg2:#12160e; --panel:#171c11; --panel2:#1e2517; --panel3:#252d1c;
+  --line:#313a26; --line2:#414c31;
+  --txt:#ecead9; --dim:#a9a78f; --dim2:#7e7c68;
+  --red:#c0392b; --red2:#e8483a; --red3:#ff6b5b;
+  --gold:#d9ae44; --gold2:#f0c65c;
+  --green:#83b26b; --blue:#6aa3e0; --purple:#9b7bd4;
+  --side:252px;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.6; font-size:15px; overflow-x:hidden;
+}
+img{max-width:100%}
+a{color:var(--gold2); text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ============ SIDEBAR ============ */
+.sidebar{
+  position:fixed; top:0; left:0; bottom:0; width:var(--side); z-index:80;
+  background:linear-gradient(180deg,#10140c, #0c0e0a);
+  border-right:1px solid var(--line2); display:flex; flex-direction:column;
+  overflow-y:auto; scrollbar-width:thin;
+}
+.brand{padding:22px 18px 16px; border-bottom:1px solid var(--line)}
+.brand .logo{display:flex; align-items:center; gap:11px}
+.brand .mark{width:44px; height:44px; border-radius:12px; flex-shrink:0;
+  background:linear-gradient(150deg,var(--red2),#8e2418); display:flex; align-items:center; justify-content:center;
+  font-size:22px; box-shadow:0 8px 20px rgba(192,57,43,.4)}
+.brand h1{font-size:15px; line-height:1.3; font-weight:800; text-transform:uppercase; letter-spacing:.5px}
+.brand small{display:block; color:var(--dim2); font-size:10px; letter-spacing:2px; text-transform:uppercase; margin-top:2px}
+.snav{padding:12px 10px; flex:1}
+.snav a{
+  display:flex; align-items:center; gap:12px; padding:12px 13px; margin-bottom:5px;
+  border-radius:13px; color:var(--dim); font-weight:600; font-size:13.5px;
+  border:1px solid transparent; min-height:50px; transition:.14s;
+}
+.snav a .ic{width:32px; height:32px; border-radius:9px; background:var(--panel2); border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0}
+.snav a:hover{background:var(--panel2); color:var(--txt); text-decoration:none}
+.snav a.active{background:linear-gradient(180deg,var(--red),#93271b); color:#fff; border-color:#a93527;
+  box-shadow:0 8px 22px rgba(192,57,43,.35)}
+.snav a.active .ic{background:rgba(255,255,255,.15); border-color:transparent}
+.side-foot{padding:14px 18px; border-top:1px solid var(--line); color:var(--dim2); font-size:10.5px; line-height:1.7}
+
+/* mobile topbar */
+.topbar{display:none; position:fixed; top:0; left:0; right:0; z-index:90;
+  background:rgba(12,14,10,.96); backdrop-filter:blur(10px); border-bottom:1px solid var(--line2);
+  padding:11px 16px; align-items:center; gap:12px}
+.topbar .tb-brand{font-weight:800; font-size:13px; letter-spacing:.5px; text-transform:uppercase; flex:1}
+.topbar .tb-brand small{display:block; color:var(--dim2); font-size:8.5px; letter-spacing:2px}
+.burger{width:46px; height:42px; border-radius:11px; background:var(--panel2); border:1px solid var(--line2);
+  color:var(--txt); font-size:19px; cursor:pointer; display:flex; align-items:center; justify-content:center}
+
+/* ============ MAIN ============ */
+.main{margin-left:var(--side); min-width:0}
+.wrap{max-width:1200px; margin:0 auto; padding:0 26px}
+
+.hero{position:relative; overflow:hidden; border-bottom:3px solid var(--red);
+  background:
+    radial-gradient(1100px 420px at 88% -80px, rgba(232,72,58,.20), transparent 60%),
+    radial-gradient(800px 380px at 6% 110%, rgba(127,176,105,.10), transparent 60%),
+    linear-gradient(180deg,#101409 0%, #0c0e0a 100%);}
+.hero::after{content:""; position:absolute; inset:0; opacity:.5; pointer-events:none;
+  background-image:repeating-linear-gradient(45deg, transparent 0 22px, rgba(255,255,255,.012) 22px 23px)}
+.hero .wrap{padding:50px 26px 34px; position:relative; z-index:1}
+.pill-tag{display:inline-flex; align-items:center; gap:8px; background:linear-gradient(90deg,var(--red),#8e2418);
+  color:#fff; font-weight:700; letter-spacing:2.5px; font-size:11px; padding:7px 15px; border-radius:999px; text-transform:uppercase;
+  box-shadow:0 6px 18px rgba(192,57,43,.35)}
+.hero h2{font-size:clamp(26px,4.2vw,50px); line-height:1.08; margin:16px 0 10px;
+  text-transform:uppercase; letter-spacing:.5px; font-weight:800}
+.hero h2 .hl{background:linear-gradient(90deg,var(--red3),var(--gold2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero p.sub{color:var(--dim); font-size:16px; max-width:900px}
+.hero .stats{display:flex; gap:11px; flex-wrap:wrap; margin-top:24px}
+.hero .stats .s{background:rgba(255,255,255,.035); border:1px solid var(--line); border-radius:14px;
+  padding:12px 18px; min-width:118px; backdrop-filter:blur(4px)}
+.hero .stats .s b{display:block; font-size:23px; color:var(--gold2); font-weight:800; line-height:1.2}
+.hero .stats .s small{color:var(--dim2); text-transform:uppercase; letter-spacing:1.3px; font-size:9.5px; font-weight:700}
+
+section{padding:50px 0 8px}
+h2.sec{font-size:clamp(21px,3vw,32px); text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px; font-weight:800}
+h2.sec .no{color:var(--red3); margin-right:6px}
+p.sec-note{color:var(--dim); margin-bottom:22px; max-width:960px; font-size:14.5px}
+h3.sub{margin:28px 0 12px; color:var(--gold2); font-size:18px; font-weight:700; display:flex; align-items:center; gap:9px}
+h3.sub::before{content:""; width:5px; height:22px; background:var(--red); border-radius:3px; flex-shrink:0}
+
+/* ============ PODIUM ============ */
+.podium{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:15px; margin:8px 0 28px}
+.pod{position:relative; border-radius:18px; overflow:hidden; border:1px solid var(--line2); min-height:310px;
+  display:flex; flex-direction:column; justify-content:flex-end; cursor:pointer;
+  transition:transform .18s ease, box-shadow .18s ease}
+.pod:hover{transform:translateY(-5px); text-decoration:none}
+.pod img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%}
+.pod .shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,12,8,.15) 20%, rgba(10,12,8,.92) 78%)}
+.pod .info{position:relative; padding:17px 19px}
+.pod .medal{position:absolute; top:13px; left:13px; width:42px; height:42px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:17px; color:#1a1206;
+  box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.medal.m1{background:linear-gradient(160deg,#ffe27a,#d9a521)}
+.medal.m2{background:linear-gradient(160deg,#e8e8e8,#9fa4ab); color:#222}
+.medal.m3{background:linear-gradient(160deg,#e6b980,#a06a35)}
+.pod .tt{position:absolute; top:16px; right:13px}
+.pod h3{font-size:18px; font-weight:800; text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.pod .meta{color:#cfcbb4; font-size:12px; margin-top:3px}
+.pod .scores{display:flex; gap:9px; margin-top:10px; flex-wrap:wrap}
+.pod .sc{background:rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.14); padding:5px 10px; border-radius:10px}
+.pod .sc b{font-size:15px; color:var(--gold2)}
+.pod .sc small{display:block; font-size:8.5px; letter-spacing:1.1px; color:#b9b59c; text-transform:uppercase}
+.pod.gold{border-color:rgba(240,198,92,.55); box-shadow:0 14px 40px rgba(217,174,68,.16)}
+
+/* ============ FILTERS ============ */
+.filters{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line2);
+  border-radius:16px; padding:15px; margin-bottom:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.filters .search{position:relative; flex:1; min-width:220px}
+.filters .search input{width:100%; background:var(--bg2); border:1px solid var(--line2); color:var(--txt);
+  padding:11px 15px 11px 40px; border-radius:12px; font-size:14px; outline:none; font-family:inherit}
+.filters .search input:focus{border-color:var(--red); box-shadow:0 0 0 3px rgba(192,57,43,.18)}
+.filters .search::before{content:"🔍"; position:absolute; left:13px; top:50%; transform:translateY(-50%); opacity:.6}
+.seg{display:flex; gap:6px; flex-wrap:wrap; background:var(--bg2); padding:5px; border-radius:12px; border:1px solid var(--line2)}
+.seg button{border:0; background:transparent; color:var(--dim); font-family:inherit; font-weight:600; font-size:12.5px;
+  padding:9px 13px; border-radius:9px; cursor:pointer; transition:.15s; min-height:38px}
+.seg button:hover{color:var(--txt); background:var(--panel3)}
+.seg button.on{background:linear-gradient(180deg,var(--red),#93271b); color:#fff; box-shadow:0 4px 12px rgba(192,57,43,.35)}
+.filters select{background:var(--bg2); border:1px solid var(--line2); color:var(--txt); padding:11px 13px;
+  border-radius:12px; font-family:inherit; font-size:13px; cursor:pointer; min-height:44px}
+.cnt{color:var(--dim2); font-size:12.5px; margin-left:auto; font-weight:600}
+.cnt b{color:var(--gold2)}
+
+/* ============ TABLE ============ */
+.tbl-wrap{border:1px solid var(--line2); border-radius:18px; overflow:hidden; background:var(--panel)}
+.tbl-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+table.rank{width:100%; border-collapse:collapse; min-width:1080px}
+table.rank thead th{background:linear-gradient(180deg,var(--panel3),var(--panel2)); color:var(--gold2);
+  text-transform:uppercase; font-size:10.5px; letter-spacing:1.5px; font-weight:800;
+  padding:14px 12px; text-align:left; cursor:pointer; white-space:nowrap;
+  border-bottom:2px solid var(--red); user-select:none}
+table.rank thead th:hover{color:#fff; background:var(--panel3)}
+table.rank thead th .arr{opacity:.4; font-size:9px; margin-left:3px}
+table.rank tbody td{padding:11px 12px; border-bottom:1px solid var(--line); font-size:13.5px; vertical-align:middle}
+table.rank tbody tr.row{cursor:pointer; transition:background .13s}
+table.rank tbody tr.row:nth-child(4n+3){background:rgba(255,255,255,.014)}
+table.rank tbody tr.row:hover{background:var(--panel2)}
+table.rank tbody tr.open{background:linear-gradient(90deg, rgba(192,57,43,.12), var(--panel2))}
+.rk{width:56px; text-align:center}
+.rk .num{display:inline-flex; width:33px; height:33px; align-items:center; justify-content:center;
+  border-radius:10px; font-weight:800; font-size:14.5px; background:var(--panel3); color:var(--dim); border:1px solid var(--line2)}
+.rk .num.top1{background:linear-gradient(160deg,#ffe27a,#d9a521); color:#241a05; border:0; box-shadow:0 4px 12px rgba(217,165,33,.4)}
+.rk .num.top2{background:linear-gradient(160deg,#e9ecf0,#a7adb6); color:#20242a; border:0}
+.rk .num.top3{background:linear-gradient(160deg,#e2b179,#a06a35); color:#2b1a08; border:0}
+.wcell{display:flex; align-items:center; gap:12px; min-width:250px}
+.wthumb{width:92px; height:56px; border-radius:11px; overflow:hidden; flex-shrink:0;
+  border:1px solid var(--line2); background:#000; position:relative}
+.wthumb img{width:100%; height:100%; object-fit:cover}
+.wthumb .dtag{position:absolute; top:4px; left:4px; font-size:8px; font-weight:800; letter-spacing:1px;
+  padding:2px 6px; border-radius:6px; background:rgba(232,72,58,.92); color:#fff}
+.wthumb .btag{position:absolute; top:4px; left:4px; font-size:8px; font-weight:800; letter-spacing:1px;
+  padding:2px 6px; border-radius:6px; background:rgba(131,178,107,.92); color:#12200a}
+.wcell b{display:block; font-size:14px; font-weight:700; line-height:1.3}
+.wcell small{color:var(--dim2); font-size:11px}
+.gauge{width:145px; height:21px; border-radius:8px; background:var(--bg2); border:1px solid var(--line2);
+  position:relative; overflow:hidden}
+.gauge i{position:absolute; left:0; top:0; bottom:0; border-radius:7px 0 0 7px}
+.gauge i.g-dmg{background:linear-gradient(90deg,#7c2015 0%, var(--red2) 70%, var(--red3) 100%)}
+.gauge i.g-dps{background:linear-gradient(90deg,#8a6a1c 0%, var(--gold) 70%, var(--gold2) 100%)}
+.gauge i.g-fit{background:linear-gradient(90deg,#1f5e2c 0%, var(--green) 70%, #a4d47e 100%)}
+.gauge .shine{position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,255,255,.16), transparent 55%)}
+.gauge span{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:800; text-shadow:0 1px 3px rgba(0,0,0,.7); letter-spacing:.5px}
+.dots{display:flex; gap:3.5px; align-items:center; flex-wrap:wrap}
+.dots i{width:9px; height:9px; border-radius:50%; background:var(--line2)}
+.dots i.on{background:var(--gold); box-shadow:0 0 6px rgba(217,174,68,.55)}
+.dots small{margin-left:7px; color:var(--dim); font-size:11px}
+.tier{display:inline-flex; width:31px; height:31px; align-items:center; justify-content:center;
+  border-radius:10px; font-weight:800; font-size:14.5px; color:#fff}
+.tier.S{background:linear-gradient(160deg,#e8483a,#a5271b); box-shadow:0 4px 12px rgba(232,72,58,.4)}
+.tier.A{background:linear-gradient(160deg,#e8a93a,#b57c14)}
+.tier.B{background:linear-gradient(160deg,#4d90d6,#2c5f9e)}
+.tier.C{background:linear-gradient(160deg,#7c8b9c,#51606e)}
+.tier.D{background:linear-gradient(160deg,#8f63c4,#5d3a8e)}
+.tier.N{background:var(--panel3); color:var(--dim); border:1px solid var(--line2); font-size:12px}
+.opill{display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border-radius:999px;
+  font-size:10.5px; font-weight:800; letter-spacing:.8px; text-transform:uppercase}
+.opill.base{background:rgba(131,178,107,.14); color:var(--green); border:1px solid rgba(131,178,107,.4)}
+.opill.dlc{background:rgba(232,72,58,.12); color:var(--red3); border:1px solid rgba(232,72,58,.4)}
+.tpill{display:inline-block; padding:4px 11px; border-radius:999px; font-size:10.5px; font-weight:700;
+  background:rgba(217,174,68,.12); color:var(--gold2); border:1px solid rgba(217,174,68,.32); white-space:nowrap}
+.chev{width:30px; height:30px; border-radius:9px; background:var(--panel3); border:1px solid var(--line2);
+  display:inline-flex; align-items:center; justify-content:center; color:var(--dim); font-size:12px; transition:.15s}
+tr.open .chev{background:var(--red); color:#fff; border-color:var(--red); transform:rotate(180deg)}
+
+/* ============ DETAIL ============ */
+tr.detail td{background:var(--bg2); padding:0}
+.dhero{display:flex; gap:18px; align-items:center; padding:19px 21px;
+  background:linear-gradient(90deg, rgba(192,57,43,.16), rgba(192,57,43,.02) 55%, transparent);
+  border-bottom:1px solid var(--line); flex-wrap:wrap}
+.dhero .pic{width:205px; height:115px; border-radius:13px; overflow:hidden; border:1px solid var(--line2); flex-shrink:0; background:#000}
+.dhero .pic img{width:100%; height:100%; object-fit:cover}
+.dhero h3{font-size:20px; font-weight:800; line-height:1.25}
+.dhero .row-badges{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0}
+.dhero .desc{color:#d3d0bc; font-size:13.5px; max-width:740px}
+.dtabs{display:flex; gap:5px; padding:13px 21px 0; flex-wrap:wrap; border-bottom:1px solid var(--line)}
+.dtabs button{background:transparent; border:0; border-bottom:2.5px solid transparent; color:var(--dim);
+  font-family:inherit; font-weight:700; font-size:13px; padding:11px 15px; cursor:pointer; min-height:44px}
+.dtabs button:hover{color:var(--txt)}
+.dtabs button.on{color:var(--gold2); border-bottom-color:var(--gold)}
+.dpanes{padding:19px 21px 23px}
+.dpane{display:none}
+.dpane.on{display:block; animation:fade .18s ease}
+@keyframes fade{from{opacity:0; transform:translateY(5px)} to{opacity:1; transform:none}}
+.dgrid{display:grid; grid-template-columns:1.1fr 1fr; gap:16px}
+.d\boxed{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px}
+.dbox h4{color:var(--gold2); text-transform:uppercase; letter-spacing:1.3px; font-size:11.5px; margin-bottom:10px; font-weight:800}
+.statgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); gap:9px; margin:4px 0 6px}
+.st{background:var(--bg2); border:1px solid var(--line); border-radius:11px; padding:9px 12px}
+.st small{display:block; color:var(--dim2); text-transform:uppercase; font-size:9px; letter-spacing:1.2px; font-weight:700}
+.st b{font-size:13.5px; font-weight:700}
+.dlist{list-style:none}
+.dlist li{padding:5px 0 5px 24px; position:relative; font-size:13px}
+.dlist li::before{position:absolute; left:2px; top:5px; font-weight:800}
+.dlist.pro li::before{content:"✓"; color:var(--green)}
+.dlist.con li::before{content:"✗"; color:var(--red3)}
+.branch{border-left:3px solid var(--red); padding-left:13px; margin:11px 0}
+.branch h5{color:var(--red3); font-size:12px; text-transform:uppercase; letter-spacing:.8px; font-weight:800}
+.modtable{margin-top:7px; background:var(--bg2); border-radius:10px; overflow:hidden}
+.modtable td:first-child{font-weight:700; min-width:150px}
+tr.choicerow td{background:rgba(217,174,68,.05)}
+.chtag{display:inline-block; margin-left:7px; padding:2px 8px; border-radius:8px; font-size:8.5px; font-weight:800;
+  background:rgba(217,174,68,.18); color:var(--gold2); border:1px solid rgba(217,174,68,.4); vertical-align:middle; letter-spacing:.5px}
+.unlockcell{display:inline-block; padding:3px 9px; border-radius:8px; font-size:10.5px; font-weight:700;
+  background:rgba(232,72,58,.10); color:#f0b0a6; border:1px solid rgba(232,72,58,.28); white-space:normal; max-width:230px}
+.mission{background:linear-gradient(135deg, rgba(192,57,43,.16), rgba(192,57,43,.03));
+  border:1px solid rgba(232,72,58,.35); border-radius:14px; padding:16px}
+.mission .lbl{font-size:10px; text-transform:uppercase; letter-spacing:1.8px; color:var(--red3); font-weight:800}
+.mission .ch{font-size:14.5px; font-weight:700; margin:6px 0}
+.mission .tip{font-size:12.5px; color:#d3d0bc; margin-top:8px}
+.diffbadge{display:inline-block; padding:3.5px 11px; border-radius:999px; font-size:10.5px; font-weight:800; margin-left:9px; vertical-align:middle}
+.diffbadge.dDễ{background:rgba(131,178,107,.2); color:var(--green)}
+.diffbadge.dRất{background:rgba(131,178,107,.2); color:var(--green)}
+.diffbadge.dTrung{background:rgba(217,174,68,.2); color:var(--gold2)}
+.diffbadge.dKhó{background:rgba(232,72,58,.2); color:var(--red3)}
+.diffbadge.d—{background:rgba(255,255,255,.07); color:var(--dim)}
+table.mini{width:100%; border-collapse:collapse; font-size:12.5px}
+table.mini th{background:var(--panel3); color:var(--gold2); text-align:left; padding:10px 12px; font-size:10.5px;
+  letter-spacing:1.2px; text-transform:uppercase; border-bottom:1px solid var(--line2)}
+table.mini td{padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+table.mini tr:last-child td{border-bottom:0}
+table.mini td:first-child{font-weight:700; color:var(--txt)}
+
+/* ============ CARDS ============ */
+.cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(285px,1fr)); gap:14px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+  border-radius:15px; padding:17px; transition:transform .16s, border-color .16s}
+.card:hover{transform:translateY(-3px); border-color:var(--line2)}
+.card h4{color:var(--gold2); font-size:14px; margin-bottom:8px; font-weight:700}
+.card p{color:var(--dim); font-size:12.8px}
+.card .kv{color:var(--red3); font-weight:800; font-size:9.5px; text-transform:uppercase; letter-spacing:1.6px; margin-bottom:5px}
+.card.num{border-left:3px solid var(--red)}
+.mission-block{background:var(--panel); border:1px solid var(--line); border-radius:15px; margin-bottom:12px; overflow:hidden}
+.mission-block summary{list-style:none; cursor:pointer; padding:15px 18px; display:flex; align-items:center; gap:13px;
+  background:linear-gradient(90deg,var(--panel2),var(--panel)); user-select:none}
+.mission-block summary::-webkit-details-marker{display:none}
+.mission-block summary:hover{background:var(--panel2)}
+.mission-block .mname{font-weight:800; font-size:14.5px; letter-spacing:.5px; flex:1}
+.mission-block .kbadge{background:rgba(217,174,68,.15); color:var(--gold2); border:1px solid rgba(217,174,68,.4);
+  padding:4px 12px; border-radius:999px; font-size:11px; font-weight:800; white-space:nowrap}
+.mission-block .arrow{transition:.2s; color:var(--dim)}
+.mission-block[open] .arrow{transform:rotate(180deg)}
+.mission-block .body{padding:6px 18px 17px}
+.mission-block .body li{list-style:none; padding:8px 0 8px 26px; position:relative; border-bottom:1px dashed var(--line); font-size:13px; color:#d3d0bc}
+.mission-block .body li:last-child{border-bottom:0}
+.mission-block .body li::before{content:"🧰"; position:absolute; left:0; top:8px; font-size:12px}
+
+.note{background:rgba(217,174,68,.08); border:1px solid rgba(217,174,68,.3); border-radius:13px;
+  padding:14px 17px; color:#e6dcb9; font-size:13px; margin:15px 0}
+.note b{color:var(--gold2)}
+.warn{background:rgba(232,72,58,.08); border:1px solid rgba(232,72,58,.32); border-radius:13px;
+  padding:14px 17px; color:#f0c6bc; font-size:13px; margin:15px 0}
+.warn b{color:var(--red3)}
+
+/* ============ ZOMBIE CARDS ============ */
+.zgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px}
+.zcard{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+  border-radius:17px; overflow:hidden; transition:transform .16s, border-color .16s}
+.zcard:hover{transform:translateY(-3px); border-color:var(--line2)}
+.zhead{position:relative; height:170px}
+.zhead img{width:100%; height:100%; object-fit:cover}
+.zhead .sh{position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,12,8,.1), rgba(10,12,8,.88))}
+.zhead .zt{position:absolute; left:15px; bottom:11px; right:15px}
+.zhead .zt h4{font-size:16.5px; font-weight:800; text-shadow:0 2px 8px #000}
+.zhead .zt .sub{color:#cfcbb4; font-size:11px}
+.zhead .zcat{position:absolute; top:11px; left:11px}
+.zbody{padding:15px}
+.zrow{display:flex; gap:9px; margin-bottom:10px; align-items:flex-start}
+.zrow .zi{width:26px; height:26px; border-radius:8px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:13px}
+.zrow.beh .zi{background:rgba(106,163,224,.15)}
+.zrow.strong .zi{background:rgba(232,72,58,.15)}
+.zrow.weak .zi{background:rgba(131,178,107,.15)}
+.zrow.tip .zi{background:rgba(217,174,68,.15)}
+.zrow p{font-size:12.5px; color:#d3d0bc}
+.zrow b{color:var(--txt)}
+.zmatch{margin-top:12px; border-top:1px dashed var(--line); padding-top:12px}
+.zmatch summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:9px;
+  font-weight:800; font-size:12.5px; color:var(--gold2); user-select:none; min-height:42px}
+.zmatch summary::-webkit-details-marker{display:none}
+.zmatch summary::before{content:"⚔️"}
+.zmatch summary .arr2{margin-left:auto; transition:.2s}
+.zmatch[open] summary .arr2{transform:rotate(180deg)}
+.ztop3{display:flex; gap:7px; flex-wrap:wrap; margin:9px 0}
+.ztop3 .zchip{display:flex; align-items:center; gap:7px; background:var(--bg2); border:1px solid var(--line2);
+  padding:5px 10px; border-radius:10px; font-size:11px; font-weight:700}
+.ztop3 .zchip img{width:38px; height:24px; object-fit:cover; border-radius:5px}
+.zlist{max-height:340px; overflow-y:auto; border:1px solid var(--line); border-radius:11px; margin-top:8px}
+.zlist .zr{display:flex; align-items:center; gap:9px; padding:7px 10px; border-bottom:1px solid var(--line); font-size:11.5px}
+.zlist .zr:last-child{border-bottom:0}
+.zlist .zr:nth-child(odd){background:rgba(255,255,255,.015)}
+.zlist .zr .n{width:22px; text-align:center; color:var(--dim2); font-weight:800; font-size:10.5px}
+.zlist .zr img{width:44px; height:27px; object-fit:cover; border-radius:5px; border:1px solid var(--line)}
+.zlist .zr b{flex:1; font-size:11.5px; min-width:90px}
+.zlist .zr .mini-gauge{width:90px; height:15px; border-radius:6px; background:var(--bg2); border:1px solid var(--line); position:relative; overflow:hidden}
+.zlist .zr .mini-gauge i{position:absolute; left:0; top:0; bottom:0; background:linear-gradient(90deg,#1f5e2c,var(--green))}
+.zlist .zr .mini-gauge s{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:9px; font-weight:800; color:#fff; text-decoration:none; text-shadow:0 1px 2px #000}
+.zlist .zr .tier{width:24px; height:24px; font-size:11px; border-radius:7px}
+
+footer{margin:56px 0 0; border-top:1px solid var(--line); padding:22px 0 34px; color:var(--dim2); font-size:11.5px}
+
+.upbtn{position:fixed; right:20px; bottom:20px; width:48px; height:48px; border-radius:15px;
+  background:linear-gradient(160deg,var(--red2),#93271b); color:#fff; display:flex; align-items:center;
+  justify-content:center; font-size:20px; z-index:99; box-shadow:0 10px 26px rgba(192,57,43,.45)}
+.upbtn:hover{text-decoration:none; filter:brightness(1.12)}
+.legend{display:flex; gap:14px; flex-wrap:wrap; margin:4px 0 15px; font-size:11.5px; color:var(--dim2); font-weight:600}
+.legend .li{display:flex; align-items:center; gap:7px}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1100px){
+  .dgrid{grid-template-columns:1fr}
+}
+@media (max-width:980px){
+  :root{--side:0px}
+  .topbar{display:flex}
+  .sidebar{transform:translateX(-100%); transition:transform .25s ease; width:270px;
+    box-shadow:14px 0 40px rgba(0,0,0,.5)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0; padding-top:64px}
+  .hero .wrap{padding:36px 20px 28px}
+}
+@media (max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 14px}
+  .hero .stats .s{min-width:calc(50% - 8px); flex:1}
+  .wcell{min-width:190px}
+  .wthumb{width:70px; height:44px}
+  .gauge{width:110px}
+  .zgrid{grid-template-columns:1fr}
+  .zhead{height:150px}
+  .dhero .pic{width:100%; height:170px}
+  .cards{grid-template-columns:1fr}
+  .podium{grid-template-columns:1fr}
+  .filters .cnt{width:100%; margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOPBAR (mobile) ============ -->
+<div class="topbar">
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <div class="tb-brand">ZOMBIE ARMY 4 — BÁCH KHOA VŨ KHÍ<small>Việt hóa toàn bộ</small></div>
+</div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="logo">
+      <div class="mark">🧟</div>
+      <div><h1>Zombie Army 4<br>Dead War</h1><small>Wiki • Việt Hóa</small></div>
+    </div>
+  </div>
+  <nav class="snav" id="snav">
+    <a href="#bangxephang" class="active"><span class="ic">📊</span>Bảng xếp hạng súng</a>
+    <a href="#zombie"><span class="ic">🧟</span>Zombie &amp; khắc chế</a>
+    <a href="#caykit"><span class="ic">🧰</span>Cày Upgrade Kit</a>
+    <a href="#nangcap"><span class="ic">🔧</span>Cây nâng cấp</a>
+    <a href="#nhiemvu"><span class="ic">🎯</span>Mastery &amp; Bãi cày</a>
+    <a href="#hạngnặng"><span class="ic">💣</span>Hạng nặng / Melee</a>
+    <a href="#mod"><span class="ic">⚙️</span>Hệ thống Mod</a>
+  </nav>
+  <div class="side-foot">
+    Web phi thương mại phục vụ cộng đồng game thủ Việt.<br>
+    Zombie Army 4: Dead War © Rebellion Developments.<br>
+    Dữ liệu: Zombie Army Wiki • Steam Guides • NamuWiki.
+  </div>
+</aside>
+
+<div class="main">
+
+<header class="hero">
+  <div class="wrap">
+    <span class="pill-tag">⚡ Dead War Archive • Việt Hóa Toàn Bộ</span>
+    <h2>ZOMBIE ARMY 4 <span class="hl">DEAD WAR</span><br>BÁCH KHOA TOÀN THƯ</h2>
+    <p class="sub">Xếp hạng sát thương 35 khẩu súng • Bảng khắc chế súng vs TỪNG LOẠI ZOMBIE • Cây nâng cấp &amp; nhiệm vụ cày Upgrade Kit • Mastery + bãi cày — tất cả bằng tiếng Việt.</p>
+    <div class="stats">
+      <div class="s"><b id="st-total">—</b><small>Khẩu súng</small></div>
+      <div class="s"><b id="st-zombies">—</b><small>Loại zombie</small></div>
+      <div class="s"><b>35+</b><small>Upgrade Kit ẩn</small></div>
+      <div class="s"><b id="st-mastery">—</b><small>Nhiệm vụ Mastery</small></div>
+      <div class="s"><b>S → D</b><small>Thứ hạng sức mạnh</small></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= BẢNG XẾP HẠNG ================= -->
+<section id="bangxephang">
+  <div class="wrap">
+    <h2 class="sec"><span class="no">01</span> Bảng xếp hạng sát thương</h2>
+    <p class="sec-note">Nhấp tiêu đề cột để <b>sắp xếp</b> • Nhấp từng dòng để xem <b>chi tiết</b>. Điểm <b>Sát thương/viên</b> và <b>DPS</b> là ước tính tổng hợp từ cộng đồng (game không công bố số liệu chính thức) — dùng để so sánh tương đối.</p>
+
+    <div class="podium" id="podium"></div>
+
+    <div class="filters">
+      <div class="search"><input type="text" id="q" placeholder="Tìm tên súng... (VD: Mosin, Thompson, shotgun)"></div>
+      <div class="seg" id="seg-type">
+        <button data-t="" class="on">Tất cả</button>
+        <button data-t="sniper">Súng săn</button>
+        <button data-t="shotgun">Shotgun</button>
+        <button data-t="smg">Tiểu liên</button>
+        <button data-t="ar">Trường tấn công</button>
+        <button data-t="pistol">Súng lục</button>
+        <button data-t="crossbow">Nỏ</button>
+        <button data-t="heavy">Hạng nặng</button>
+      </div>
+      <select id="f-tier">
+        <option value="">Hạng: tất cả</option>
+        <option value="S">Hạng S</option><option value="A">Hạng A</option>
+        <option value="B">Hạng B</option><option value="C">Hạng C</option><option value="D">Hạng D</option>
+      </select>
+      <select id="f-dlc">
+        <option value="">Gốc &amp; DLC</option>
+        <option value="base">Chỉ game gốc</option>
+        <option value="dlc">Chỉ DLC</option>
+      </select>
+      <div class="cnt" id="cnt"></div>
+    </div>
+
+    <div class="legend">
+      <div class="li"><span class="tier S" style="width:22px;height:22px;font-size:11px">S</span> Mạnh nhất</div>
+      <div class="li"><span class="tier A" style="width:22px;height:22px;font-size:11px">A</span> Xuất sắc</div>
+      <div class="li"><span class="tier B" style="width:22px;height:22px;font-size:11px">B</span> Tốt</div>
+      <div class="li"><span class="tier C" style="width:22px;height:22px;font-size:11px">C</span> Niche</div>
+      <div class="li"><span class="tier D" style="width:22px;height:22px;font-size:11px">D</span> Thử thách</div>
+    </div>
+
+    <div class="tbl-wrap">
+      <div class="tbl-scroll">
+      <table class="rank" id="tbl">
+        <thead>
+          <tr>
+            <th data-k="rank" class="rk">#<span class="arr">▼</span></th>
+            <th data-k="name">Vũ khí<span class="arr">▼</span></th>
+            <th data-k="type">Loại<span class="arr">▼</span></th>
+            <th data-k="dmg">Sát thương / viên<span class="arr">▼</span></th>
+            <th data-k="dps">DPS ước tính<span class="arr">▼</span></th>
+            <th data-k="rof">Tốc độ bắn<span class="arr">▼</span></th>
+            <th data-k="mag">Băng đạn<span class="arr">▼</span></th>
+            <th data-k="tier">Hạng<span class="arr">▼</span></th>
+            <th data-k="dlc">Nguồn<span class="arr">▼</span></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ZOMBIE ================= -->
+<section id="zombie">
+  <div class="wrap">
+    <h2 class="sec"><span class="no">02</span> Zombie &amp; Bảng khắc chế súng</h2>
+    <p class="sec-note">Hành vi, điểm mạnh — điểm yếu của <b>từng loại zombie</b>, kèm <b>xếp hạng mọi khẩu súng</b> khi đối đầu với loại đó (điểm số được tính từ chỉ số súng × hệ số khắc chế riêng). Nhấp <b>“Xếp hạng súng đối đầu”</b> trong từng thẻ để xem đầy đủ 35 khẩu.</p>
+
+    <div class="seg" id="seg-zcat" style="margin-bottom:18px; display:inline-flex">
+      <button data-c="" class="on">Tất cả</button>
+      <button data-c="Quân thường">Quân thường</button>
+      <button data-c="Sĩ quan">Sĩ quan</button>
+      <button data-c="Heavy">Heavy</button>
+      <button data-c="Đặc biệt">Đặc biệt</button>
+      <button data-c="Xe &amp; Boss">Xe &amp; Boss</button>
+    </div>
+
+    <div class="zgrid" id="zgrid"></div>
+  </div>
+</section>
+
+<!-- ================= CAY UPGRADE KIT ================= -->
+<section id="caykit">
+  <div class="wrap">
+    <h2 class="sec"><span class="no">03</span> Nhiệm vụ cày Upgrade Kit</h2>
+    <p class="sec-note">Muốn nâng cấp súng thì phải có <b>Upgrade Kit</b>. Mỗi súng gốc cần <b>12 kit</b> để max (3 nhánh × 4 cấp), mod cấp 2/3 còn yêu cầu <b>Rank 10 / Rank 20</b>. Dưới đây là <b>tất cả cách cày kit</b> và <b>vị trí kit theo từng chương</b>.</p>
+
+    <h3 class="sub">📌 Các cách lấy Upgrade Kit</h3>
+    <div class="cards" id="method-cards"></div>
+
+    <h3 class="sub">🔓 Điều kiện mở nâng cấp — theo loại súng</h3>
+    <div class="dgrid" style="margin-bottom:8px">
+      <div class="dbox" id="unlock-base"></div>
+      <div class="dbox" id="unlock-dlc"></div>
+    </div>
+
+    <h3 class="sub">⚡ Thử thách mở mod súng DLC — ghi nhận từ cộng đồng</h3>
+    <div class="warn"><b>Hệ thống thật sự trong game:</b> Súng DLC KHÔNG dùng Upgrade Kit — mỗi mod là một <b>‘nhiệm vụ nhỏ’ (mini-mission)</b> riêng, hiển thị khi bạn rê chuột vào mod đó tại <b>WORKBENCH</b> trong phòng an toàn. Không có cơ sở dữ liệu công khai nào ghi lại toàn bộ từng thử thách này — dưới đây là các ví dụ đã được cộng đồng xác nhận.</div>
+    <div class="cards" id="dlc-examples"></div>
+
+    <h3 class="sub">⚡ Lộ trình cày đề xuất</h3>
+    <div class="cards">
+      <div class="card num"><div class="kv">Bước 1</div><h4>Chạy hết 9 chương, nhặt hết kit</h4><p>Mỗi chương 3–5 kit — nhặt đủ khi chạy campaign lần đầu sẽ được ~35 kit, đủ max 2–3 khẩu súng yêu thích.</p></div>
+      <div class="card num"><div class="kv">Bước 2</div><h4>Lên Rank + hoàn thành 4 challenge/chương</h4><p>Cứ 5 Rank = 1 kit; hoàn thành cả 4 thử thách mỗi chương = thêm kit. Đây là nguồn cày chính khi đã hết kit ẩn.</p></div>
+      <div class="card num"><div class="kv">Bước 3</div><h4>Dồn kit cho 3 súng Mastery đầu tiên</h4><p>Khuyến nghị: <b>MP44</b> (mastery dễ nhất), <b>Mosin-Nagant</b>, <b>M1911</b> — max 12 kit mỗi khẩu rồi làm mastery để mở thành tựu.</p></div>
+      <div class="card num"><div class="kv">Bước 4</div><h4>Horde Mode để cày thêm</h4><p>Vượt 6 đợt Horde = thêm kit. Lặp lại thoải mái — nguồn kit không giới hạn cho game gốc.</p></div>
+    </div>
+
+    <h3 class="sub">🗺️ Vị trí Upgrade Kit theo chương (chiến dịch)</h3>
+    <div class="warn"><b>Lưu ý:</b> Mỗi chương có <b>3–5 kit</b> giấu ở ngóc ngách, phòng bí mật hoặc sau vật cản (phá bằng melee). Nhấp vào từng chương để xem vị trí chi tiết.</div>
+    <div id="kit-locations"></div>
+  </div>
+</section>
+
+<!-- ================= CÂY NÂNG CẤP ================= -->
+<section id="nangcap">
+  <div class="wrap">
+    <h2 class="sec"><span class="no">04</span> Cây nâng cấp chi tiết</h2>
+    <p class="sec-note">Toàn bộ mod của mọi vũ khí — đúng như bảng nâng cấp trong game. Ở cấp 3 bạn thường phải <b>chọn 1 trong 2</b> mod mạnh. Cột “Điều kiện mở” cho biết cần Upgrade Kit (súng gốc) hay Thử thách riêng (súng DLC).</p>
+    <div id="trees"></div>
+  </div>
+</section>
+
+<!-- ================= MASTERY ================= -->
+<section id="nhiemvu">
+  <div class="wrap">
+    <h2 class="sec"><span class="no">05</span> Nhiệm vụ Mastery &amp; Bãi cày</h2>
+    <p class="sec-note">Sau khi nâng đủ 12 Upgrade Kit (súng gốc) hoặc mở đủ mod (súng DLC), súng mở khóa <b>nhiệm vụ Mastery</b> cuối cùng. <b>Phần thưởng:</b> tăng sát thương cho TOÀN BỘ súng cùng nhóm + mở <b>Platinum Skin</b>.</p>
+
+    <h3 class="sub">🗺️ Các bãi cày (farm) nổi tiếng</h3>
+    <div class="cards" id="farm-cards"></div>
+
+    <h3 class="sub">🎯 Bảng nhiệm vụ Mastery toàn bộ súng</h3>
+    <div class="tbl-wrap"><div class="tbl-scroll">
+      <table class="rank" id="tbl-mastery" style="min-width:940px">
+        <thead><tr><th>Súng</th><th>Nhiệm vụ Mastery / Thử thách</th><th>Độ khó</th><th>Mẹo cày</th></tr></thead>
+        <tbody id="tbody-mastery"></tbody>
+      </table>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= HẠNG NẶNG ================= -->
+<section id="hạngnặng">
+  <div class="wrap">
+    <h2 class="sec"><span class="no">06</span> Vũ khí hạng nặng, Melee &amp; Thiết bị</h2>
+    <p class="sec-note">Vũ khí hạng nặng nhặt tại chỗ (đạn không nạp lại), chiêu cận chiến đặc biệt (hồi chiêu) và thiết bị ném dùng một lần.</p>
+    <h3 class="sub">💣 Vũ khí hạng nặng (Heavy Weapons)</h3>
+    <div class="cards" id="heavy-cards"></div>
+    <h3 class="sub">🪓 Chiêu cận chiến đặc biệt (Special Melee)</h3>
+    <div class="cards" id="melee-cards"></div>
+    <h3 class="sub">🧨 Thiết bị &amp; Lựu đạn (Equipment)</h3>
+    <p class="sec-note">Mod của thiết bị mở theo RANK thay vì Upgrade Kit.</p>
+    <div class="cards" id="eq-cards"></div>
+  </div>
+</section>
+
+<!-- ================= MOD ================= -->
+<section id="mod">
+  <div class="wrap">
+    <h2 class="sec"><span class="no">07</span> Hệ thống Mod &amp; Nâng cấp vũ khí</h2>
+    <p class="sec-note">Các nhóm mod phổ biến nhất trong Dead War.</p>
+    <div class="cards" id="mod-cards"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Web phi thương mại phục vụ cộng đồng game thủ Việt Nam • Dữ liệu tổng hợp &amp; dịch từ Zombie Army Wiki (Fandom), Steam Community Guides, gameplay.tips, NamuWiki, 2UpSkill • Ảnh: Wiki &amp; bundle chính thức Epic/Steam/Xbox • Zombie Army 4: Dead War © Rebellion Developments.
+  </div>
+</footer>
+
+</div><!-- /main -->
+
+<a class="upbtn" href="#" title="Lên đầu trang">↑</a>
+
+<script src="data.js"></script>
+<script src="trees.js"></script>
+<script src="zombies.js"></script>
+<script>
+/* Ghép dữ liệu chi tiết */
+WEAPONS.forEach(w=>{
+  if(typeof TREES !== 'undefined' && TREES[w.id]) w.upgrades = TREES[w.id];
+  if(typeof MASTERY_PATCH !== 'undefined' && MASTERY_PATCH[w.id]) Object.assign(w.mastery, MASTERY_PATCH[w.id]);
+});
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const ROF_ORDER = {"Rất thấp":1,"Thấp":2,"Trung bình":3,"Cao":4,"Rất cao":5,"Liên tục (phun lửa)":5};
+const ROF_DOTS  = ROF_ORDER;
+
+function diffClass(d){ if(!d) return "—";
+  if(d.startsWith("Rất")) return "dRất"; if(d.startsWith("Dễ")) return "dDễ";
+  if(d.startsWith("Trung")) return "dTrung"; return "dKhó"; }
+
+/* ===== mobile sidebar ===== */
+$("#burger").addEventListener("click", ()=> $("#sidebar").classList.toggle("open"));
+$$("#snav a").forEach(a=>a.addEventListener("click", ()=> $("#sidebar").classList.remove("open")));
+
+/* ===== state ===== */
+let sortKey = "dmg", sortDir = -1, openId = null, openTab = "tongquan";
+
+/* ===== PODIUM ===== */
+(function(){
+  const top3 = [...WEAPONS].sort((a,b)=>b.dmg-a.dmg).slice(0,3);
+  const medals = ["m1","m2","m3"];
+  $("#podium").innerHTML = top3.map((w,i)=>`
+    <a class="pod ${i===0?'gold':''}" data-jump="${w.id}">
+      <img src="${w.img}" alt="${esc(w.name)}" onerror="this.style.display='none'">
+      <div class="shade"></div>
+      <div class="medal ${medals[i]}">${i+1}</div>
+      <div class="tt"><span class="tier ${w.tier==='—'?'N':w.tier}" style="width:30px;height:30px">${w.tier}</span></div>
+      <div class="info">
+        <h3>${esc(w.name)}</h3>
+        <div class="meta">${esc(w.typeVi)} • ${w.dlc?'DLC':'Game gốc'}</div>
+        <div class="scores">
+          <div class="sc"><b>${w.dmg}</b><small>Sát thương/viên</small></div>
+          <div class="sc"><b>${w.dps}</b><small>DPS</small></div>
+          <div class="sc"><b>${esc(String(w.mag).split(' ')[0])}</b><small>Băng đạn</small></div>
+        </div>
+      </div>
+    </a>`).join("");
+  $$("#podium [data-jump]").forEach(el=>el.addEventListener("click", e=>{
+    e.preventDefault();
+    openId = el.dataset.jump; render();
+    setTimeout(()=>document.querySelector(`tr.row[data-id="${openId}"]`)?.scrollIntoView({block:"center", behavior:"smooth"}), 60);
+  }));
+})();
+
+/* ===== filter/sort ===== */
+function filtered(){
+  const q = $("#q").value.trim().toLowerCase();
+  const t = $("#seg-type .on")?.dataset.t || "";
+  const tr = $("#f-tier").value, d = $("#f-dlc").value;
+  return WEAPONS.filter(w=>{
+    if(q && !(w.name.toLowerCase().includes(q) || w.desc.toLowerCase().includes(q) || w.typeVi.toLowerCase().includes(q))) return false;
+    if(t && w.type !== t) return false;
+    if(tr && w.tier !== tr) return false;
+    if(d === "base" && w.dlc) return false;
+    if(d === "dlc" && !w.dlc) return false;
+    return true;
+  });
+}
+function sorted(list){
+  const arr = [...list];
+  const dmgRank = [...WEAPONS].sort((a,b)=>b.dmg-a.dmg).map(w=>w.id);
+  arr.sort((a,b)=>{
+    let va, vb;
+    switch(sortKey){
+      case "rank": va = dmgRank.indexOf(a.id); vb = dmgRank.indexOf(b.id); break;
+      case "name": va = a.name.toLowerCase(); vb = b.name.toLowerCase(); break;
+      case "type": va = a.typeVi; vb = b.typeVi; break;
+      case "rof": va = ROF_ORDER[a.rof] ?? 3; vb = ROF_ORDER[b.rof] ?? 3; break;
+      case "mag": va = a.dmg; vb = b.dmg; break;
+      case "tier": va = "SABCD—".indexOf(a.tier); vb = "SABCD—".indexOf(b.tier); break;
+      case "dlc": va = a.dlc ? 1 : 0; vb = b.dlc ? 1 : 0; break;
+      default: va = a[sortKey]; vb = b[sortKey];
+    }
+    return va<vb ? -1*sortDir : va>vb ? 1*sortDir : 0;
+  });
+  return arr;
+}
+function rofDots(rof){
+  const n = ROF_DOTS[rof] ?? 3;
+  return `<div class="dots">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join("")}<small>${esc(rof)}</small></div>`;
+}
+
+function render(){
+  const list = sorted(filtered());
+  const dmgRank = [...WEAPONS].sort((a,b)=>b.dmg-a.dmg).map(w=>w.id);
+  $("#tbody").innerHTML = list.map(w=>{
+    const rk = dmgRank.indexOf(w.id)+1;
+    const isOpen = openId === w.id;
+    return `
+    <tr class="row ${isOpen?'open':''}" data-id="${w.id}">
+      <td class="rk"><span class="num ${rk<=3?'top'+rk:''}">${rk}</span></td>
+      <td><div class="wcell"><div class="wthumb">
+            <img src="${w.img}" alt="" loading="lazy" onerror="this.style.display='none'">
+            ${w.dlc?'<span class="dtag">DLC</span>':'<span class="btag">GỐC</span>'}
+          </div>
+          <div><b>${esc(w.name)}</b><small>${esc(w.slot)} • ${esc(w.range)}</small></div>
+        </div></td>
+      <td><span class="tpill">${esc(w.typeVi)}</span></td>
+      <td><div class="gauge"><i class="g-dmg" style="width:${w.dmg}%"></i><div class="shine"></div><span>${w.dmg}</span></div></td>
+      <td><div class="gauge"><i class="g-dps" style="width:${w.dps}%"></i><div class="shine"></div><span>${w.dps}</span></div></td>
+      <td>${rofDots(w.rof)}</td>
+      <td>${esc(w.mag)}</td>
+      <td><span class="tier ${w.tier==='—'?'N':w.tier}">${w.tier}</span></td>
+      <td>${w.dlc ? `<span class="opill dlc">◆ DLC</span>` : `<span class="opill base">● Game gốc</span>`}</td>
+      <td><span class="chev">▼</span></td>
+    </tr>
+    ${isOpen ? detailRow(w) : ""}`;
+  }).join("");
+  $("#cnt").innerHTML = `<b>${list.length}</b> / ${WEAPONS.length} khẩu`;
+  $$("#tbody tr.row").forEach(tr=>{
+    tr.addEventListener("click", e=>{
+      if(e.target.closest(".dtabs button")) return;
+      const id = tr.dataset.id;
+      openId = (openId===id) ? null : id;
+      openTab = "tongquan";
+      render();
+    });
+  });
+  $$("#tbody .dtabs button").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      openTab = b.dataset.tab;
+      $$("#tbody .dtabs button").forEach(x=>x.classList.toggle("on", x.dataset.tab===openTab));
+      $$("#tbody .dpane").forEach(p=>p.classList.toggle("on", p.dataset.pane===openTab));
+    });
+  });
+}
+
+function branchHTML(b){
+  return `<div class="branch"><h5>${esc(b.name)}</h5>
+    <table class="mini modtable"><thead><tr><th>Mod</th><th>Hiệu ứng</th><th>🔓 Điều kiện mở</th></tr></thead><tbody>
+      ${b.mods.map((n,i)=>`<tr class="${i>=2?'choicerow':''}">
+        <td>${esc(n.m)}${i===2?'<span class="chtag">CẤP 3 — CHỌN 1/2</span>':''}</td>
+        <td style="color:#cfcbb6">${esc(n.d)}</td>
+        <td><span class="unlockcell">${esc(n.u)}</span></td></tr>`).join("")}
+    </tbody></table></div>`;
+}
+
+function detailRow(w){
+  const up = w.upgrades;
+  const isBase = !w.dlc;
+  const unlockRows = (isBase ? UNLOCK_RULES.base : UNLOCK_RULES.dlc).rows
+    .map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td style="color:var(--dim)">${esc(r[2])}</td></tr>`).join("");
+  return `
+  <tr class="detail" data-id="${w.id}"><td colspan="10">
+    <div class="dhero">
+      <div class="pic"><img src="${w.img}" alt="${esc(w.name)}" onerror="this.style.display='none'"></div>
+      <div>
+        <h3>${esc(w.name)}</h3>
+        <div class="row-badges">
+          <span class="tpill">${esc(w.typeVi)}</span>
+          <span class="tier ${w.tier==='—'?'N':w.tier}" style="width:28px;height:28px;font-size:13px">${w.tier}</span>
+          ${w.dlc?`<span class="opill dlc">◆ ${esc(w.dlc)}</span>`:`<span class="opill base">● Game gốc • 12 Upgrade Kit</span>`}
+        </div>
+        <div class="desc">${esc(w.desc)}</div>
+      </div>
+    </div>
+    <div class="dtabs">
+      <button data-tab="tongquan" class="on">📊 Tổng quan</button>
+      <button data-tab="nangcap">🔧 Nâng cấp</button>
+      <button data-tab="nhiemvu">🎯 Nhiệm vụ &amp; Cày</button>
+      <button data-tab="mokhoa">🔓 Mở khóa nâng cấp</button>
+    </div>
+    <div class="dpanes">
+      <div class="dpane on" data-pane="tongquan">
+        <div class="statgrid">
+          <div class="st"><small>Sát thương / viên</small><b>${w.dmg}/100</b></div>
+          <div class="st"><small>DPS ước tính</small><b>${w.dps}/100</b></div>
+          <div class="st"><small>Tốc độ bắn</small><b>${esc(w.rof)}</b></div>
+          <div class="st"><small>Băng đạn</small><b>${esc(w.mag)}</b></div>
+          <div class="st"><small>Tầm bắn</small><b>${esc(w.range)}</b></div>
+          <div class="st"><small>Nạp đạn</small><b>${esc(w.reload)}</b></div>
+          <div class="st"><small>Độ chính xác</small><b>${esc(w.acc)}</b></div>
+          <div class="st"><small>Xếp hạng</small><b>Hạng ${w.tier}</b></div>
+        </div>
+        <div class="dgrid" style="margin-top:14px">
+          <div class="dbox"><h4>✅ Điểm mạnh</h4><ul class="dlist pro">${w.pros.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>
+          <div class="dbox"><h4>❌ Điểm yếu</h4><ul class="dlist con">${w.cons.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>
+        </div>
+      </div>
+      <div class="dpane" data-pane="nangcap">
+        <div class="dbox">
+          <h4>🔧 ${esc(up.note)}</h4>
+          ${(up.branches||[]).map(branchHTML).join("") || `<p style="color:var(--dim); font-size:13px">Chưa có dữ liệu cây nâng cấp công bố cho súng này.</p>`}
+        </div>
+      </div>
+      <div class="dpane" data-pane="nhiemvu">
+        <div class="mission">
+          <div class="lbl">🎯 Nhiệm vụ Mastery / Thử thách cuối</div>
+          <div class="ch">${esc(w.mastery.ch)}<span class="diffbadge ${diffClass(w.mastery.diff)}">${esc(w.mastery.diff)}</span></div>
+          <div class="tip"><b>💡 Mẹo cày:</b> ${esc(w.mastery.tip)}</div>
+          <div class="tip" style="margin-top:9px"><b>🏭 Bãi cày đề xuất:</b> ${esc(w.farm)}</div>
+        </div>
+      </div>
+      <div class="dpane" data-pane="mokhoa">
+        <div class="dbox">
+          <h4>🔓 ${esc((isBase?UNLOCK_RULES.base:UNLOCK_RULES.dlc).title)}</h4>
+          <table class="mini">
+            <thead><tr><th>Giai đoạn</th><th>Điều kiện</th><th>Ghi chú</th></tr></thead>
+            <tbody>${unlockRows}</tbody>
+          </table>
+          ${isBase?`<p style="margin-top:11px; font-size:12.5px; color:var(--dim)">👉 Xem mục <a href="#caykit">“Nhiệm vụ cày Upgrade Kit”</a> để biết cày kit ở đâu.</p>`:""}
+        </div>
+      </div>
+    </div>
+  </td></tr>`;
+}
+
+/* ===== events ===== */
+$$("#tbl thead th[data-k]").forEach(th=>{
+  th.addEventListener("click", ()=>{
+    const k = th.dataset.k;
+    if(sortKey===k) sortDir*=-1; else { sortKey=k; sortDir=(k==="name"||k==="type")?1:-1; }
+    $$("#tbl thead th .arr").forEach(a=>a.textContent="▼");
+    th.querySelector(".arr").textContent = sortDir===1?"▲":"▼";
+    render();
+  });
+});
+$("#q").addEventListener("input", ()=>{ openId=null; render(); });
+$("#f-tier").addEventListener("change", ()=>{ openId=null; render(); });
+$("#f-dlc").addEventListener("change", ()=>{ openId=null; render(); });
+$$("#seg-type button").forEach(b=>b.addEventListener("click", ()=>{
+  $$("#seg-type button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); openId=null; render();
+}));
+
+/* ===== ZOMBIE SECTION ===== */
+function zcardHTML(z){
+  const ranking = zombieRanking(z);
+  const top3 = ranking.slice(0,3);
+  return `
+  <div class="zcard" data-zcat="${esc(z.cat)}">
+    <div class="zhead">
+      <img src="${z.img}" alt="${esc(z.nameVi)}" loading="lazy" onerror="this.style.display='none'">
+      <div class="sh"></div>
+      <span class="zcat tpill">${esc(z.cat)}</span>
+      <div class="zt"><h4>${esc(z.nameVi)}</h4><div class="sub">${esc(z.name)}</div></div>
+    </div>
+    <div class="zbody">
+      <div class="zrow beh"><div class="zi">🧠</div><p><b>Hành vi:</b> ${esc(z.behavior)}</p></div>
+      <div class="zrow strong"><div class="zi">⚠️</div><p><b>Điểm mạnh (nguy hiểm):</b> ${esc(z.strong)}</p></div>
+      <div class="zrow weak"><div class="zi">🎯</div><p><b>Điểm yếu để khai thác:</b> ${esc(z.weak)}</p></div>
+      <div class="zrow tip"><div class="zi">💡</div><p><b>Mẹo:</b> ${esc(z.tip)}</p></div>
+      ${z.extra?`<div class="zrow" style="margin-bottom:10px"><div class="zi" style="background:rgba(155,123,212,.15)">📌</div><p><b>Chi tiết:</b> ${esc(z.extra)}</p></div>`:''}
+      <details class="zmatch">
+        <summary>⚔️ Xếp hạng súng đối đầu (35 khẩu)<span class="arr2">▼</span></summary>
+        <div class="ztop3">
+          ${top3.map(e=>`<div class="zchip"><img src="${e.w.img}" alt="" onerror="this.style.display='none'">
+            <span>#${e.rank} ${esc(e.w.name)}</span><span class="tier ${e.tier}" style="width:22px;height:22px;font-size:10px">${e.tier}</span></div>`).join("")}
+        </div>
+        <div class="zlist">
+          ${ranking.map(e=>`<div class="zr">
+            <span class="n">${e.rank}</span>
+            <img src="${e.w.img}" alt="" loading="lazy" onerror="this.style.display='none'">
+            <b>${esc(e.w.name)}</b>
+            <div class="mini-gauge"><i style="width:${e.s}%"></i><s>${e.s}</s></div>
+            <span class="tier ${e.tier}">${e.tier}</span>
+          </div>`).join("")}
+        </div>
+      </details>
+    </div>
+  </div>`;
+}
+function renderZombies(){
+  const c = $("#seg-zcat .on")?.dataset.c || "";
+  const list = ZOMBIES.filter(z=>!c || z.cat===c);
+  $("#zgrid").innerHTML = list.map(zcardHTML).join("");
+}
+$$("#seg-zcat button").forEach(b=>b.addEventListener("click", ()=>{
+  $$("#seg-zcat button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); renderZombies();
+}));
+
+/* ===== static sections ===== */
+$("#method-cards").innerHTML = UPGRADE_KIT_METHODS.map(m=>`<div class="card num"><h4>${esc(m.name)}</h4><p>${esc(m.desc)}</p></div>`).join("");
+function unlockBox(el, data){
+  $(el).innerHTML = `<h4>${esc(data.title)}</h4>
+    <table class="mini"><thead><tr><th>Giai đoạn</th><th>Điều kiện</th><th>Ghi chú</th></tr></thead>
+    <tbody>${data.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td style="color:var(--dim)">${esc(r[2])}</td></tr>`).join("")}</tbody></table>`;
+}
+unlockBox("#unlock-base", UNLOCK_RULES.base);
+unlockBox("#unlock-dlc", UNLOCK_RULES.dlc);
+$("#dlc-examples").innerHTML = DLC_UNLOCK_EXAMPLES.map(x=>`<div class="card"><div class="kv">Thử thách DLC</div><h4>${esc(x.w)}</h4><p>${esc(x.ex)}</p></div>`).join("");
+
+$("#kit-locations").innerHTML = KIT_LOCATIONS.map(m=>`
+  <details class="mission-block">
+    <summary>
+      <span class="arrow">▼</span>
+      <span class="mname">🗺️ ${esc(m.mission)}</span>
+      <span class="kbadge">🧰 ${m.kits} Upgrade Kit</span>
+    </summary>
+    <div class="body"><ul>${m.spots.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>
+  </details>`).join("");
+
+$("#trees").innerHTML = WEAPONS.filter(w=>w.upgrades.branches && w.upgrades.branches.length).map(w=>`
+  <div class="dbox" style="margin-bottom:14px">
+    <h4>🔧 ${esc(w.name)} ${w.dlc?'<span class="opill dlc" style="margin-left:8px">◆ DLC — mở bằng thử thách</span>':'<span class="opill base" style="margin-left:8px">● Game gốc — Upgrade Kit + Rank 10/20</span>'}</h4>
+    ${w.upgrades.branches.map(branchHTML).join("")}
+  </div>`).join("");
+
+$("#farm-cards").innerHTML = FARM_SPOTS.map(f=>`<div class="card"><div class="kv">Bãi cày</div><h4>${esc(f.name)}</h4><p>${esc(f.desc)}</p></div>`).join("");
+
+$("#tbody-mastery").innerHTML = WEAPONS.map(w=>`
+  <tr>
+    <td><div class="wcell"><div class="wthumb"><img src="${w.img}" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+      <div><b>${esc(w.name)}</b><small>${w.dlc?'DLC':'Game gốc'}</small></div></div></td>
+    <td style="max-width:330px">${esc(w.mastery.ch)}</td>
+    <td><span class="diffbadge ${diffClass(w.mastery.diff)}">${esc(w.mastery.diff)}</span></td>
+    <td style="max-width:430px; color:var(--dim); font-size:12.5px">${esc(w.mastery.tip)}</td>
+  </tr>`).join("");
+
+$("#heavy-cards").innerHTML = HEAVY_WEAPONS.map(h=>`<div class="card"><div class="kv">Hạng nặng</div><h4>${esc(h.name)}</h4><p>${esc(h.desc)}</p></div>`).join("");
+$("#melee-cards").innerHTML = MELEE_WEAPONS.map(h=>`<div class="card"><div class="kv">Melee</div><h4>${esc(h.name)}</h4><p>${esc(h.desc)}</p></div>`).join("");
+$("#eq-cards").innerHTML = EQUIPMENT.map(h=>`<div class="card"><div class="kv">Thiết bị</div><h4>${esc(h.name)}</h4><p>${esc(h.desc)}</p></div>`).join("");
+$("#mod-cards").innerHTML = MOD_TYPES.map(h=>`<div class="card"><div class="kv">Mod</div><h4>${esc(h.name)}</h4><p>${esc(h.desc)}</p></div>`).join("");
+
+$("#st-total").textContent = WEAPONS.length;
+$("#st-zombies").textContent = ZOMBIES.length;
+$("#st-mastery").textContent = WEAPONS.filter(w=>w.mastery.ch && !w.mastery.ch.startsWith("Chưa") && !w.mastery.ch.startsWith("Không")).length;
+
+/* nav highlight */
+const secs = $$("section");
+const navLinks = $$("#snav a");
+window.addEventListener("scroll", ()=>{
+  let cur = secs[0]?.id;
+  for(const s of secs){ if(s.getBoundingClientRect().top < 160) cur = s.id; }
+  navLinks.forEach(a=>a.classList.toggle("active", a.getAttribute("href")==="#"+cur));
+}, {passive:true});
+
+render();
+renderZombies();
+</script>
+</body>
+</html>
